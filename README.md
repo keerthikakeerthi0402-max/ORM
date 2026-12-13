@@ -23,10 +23,25 @@ Enter the code for admin.py and models.py
 Execute Django admin and create details for 10 books
 
 ## PROGRAM
+```python
+from django.db import models
+from django.contrib import admin
+class  Car(models.Model):
+   name = models.CharField(max_length=100)
+   model = models.CharField(max_length=100)
+   year = models.IntegerField()
+   price = models.DecimalField(max_digits=10, decimal_places=2)
+class CarAdmin(admin.ModelAdmin):
+   list_display = ('name', 'model', 'year', 'price')
 
+ from django.contrib import admin
+from .models import Car,CarAdmin
+ 
+admin.site.register(Car, CarAdmin)
 
-
+```
 ## OUTPUT
+<img width="1033" height="492" alt="Screenshot 2026-12-13 193416" src="https://github.com/user-attachments/assets/9217da5c-1525-4ce5-b692-343f05dd6efe" />
 
 
 
